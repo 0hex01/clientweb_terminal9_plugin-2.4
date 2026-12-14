@@ -6599,7 +6599,7 @@ static void prepare_bash_rc(ClientWeb *app, const gchar *shell)
         "if [[ -z ${BLE_VERSION-} ]]; then\n"
         "for _blesh in \"${TERMINAL9_RESOURCE_ROOT:-/usr/share/terminal9}/blesh/ble.sh\" \\\n"
         "              /usr/share/terminal9/blesh/ble.sh \\\n"
-        "              \"$HOME/CascadeProjects/terminal9-2.8.12/shell/blesh/ble.sh\"; do\n"
+        "              \"$HOME/CascadeProjects/terminal9-2.8.14/shell/blesh/ble.sh\"; do\n"
         "  [[ -f $_blesh ]] && { source \"$_blesh\"; break; }\n"
         "done\n"
         "unset _blesh\n"
@@ -6690,7 +6690,7 @@ static GtkWidget *make_terminal_page(ClientWeb *app)
         g_autofree gchar *base =
             self ? g_path_get_basename(self) : nullptr;
         g_autofree gchar *repo_bin = g_build_filename(
-            g_get_home_dir(), "CascadeProjects", "terminal9-2.8.13",
+            g_get_home_dir(), "CascadeProjects", "terminal9-2.8.14",
             "terminal9", nullptr);
         if (!hist_bin || !*hist_bin) {
             if (base && g_str_has_prefix(base, "terminal9"))

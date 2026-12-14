@@ -227,6 +227,8 @@ _terminal9_clientweb_resolve_terminal9() {
             -n ${TERMINAL9_BIN:-} && -x $TERMINAL9_BIN ]]; then
         # Prefer the running native-capable host over a stale user override.
         printf '%s\n' "$TERMINAL9_BIN"
+    elif [[ -x $HOME/CascadeProjects/terminal9-2.8.14/terminal9 ]]; then
+        printf '%s\n' "$HOME/CascadeProjects/terminal9-2.8.14/terminal9"
     elif [[ -x $HOME/CascadeProjects/terminal9-2.8.8/terminal9 ]]; then
         printf '%s\n' "$HOME/CascadeProjects/terminal9-2.8.8/terminal9"
     elif [[ -x $HOME/CascadeProjects/terminal9-2.8.7/terminal9 ]]; then
