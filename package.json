@@ -26,7 +26,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/0hex01/clientweb_terminal9_plugin-2.3.git"
+    "url": "git+https://github.com/0hex01/clientweb_terminal9_plugin-2.4.git"
   },
   "keywords": [
     "terminal9",
@@ -39,7 +39,7 @@
   "author": "0hex01 (Michael McClure)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/0hex01/clientweb_terminal9_plugin-2.3/issues"
+    "url": "https://github.com/0hex01/clientweb_terminal9_plugin-2.4/issues"
   },
   "homepage": "https://terminal9.neocities.org/clientweb.html"
 }
