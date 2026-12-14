@@ -159,11 +159,16 @@ _terminal9_clientweb_forget_prior_versions() {
     # version-specific data dirs go away.
     local plugin_dir=${XDG_CONFIG_HOME:-$HOME/.config}/terminal9/plugins
     local data_root=${XDG_CONFIG_HOME:-$HOME/.config}/terminal9/plugin-data
-    local launcher manifest line header_seen kind value extra target removed=0
+    local launcher manifest line header_seen kind value extra target removed=0 cand
     [[ -d $plugin_dir && ! -L $plugin_dir ]] || return 0
     for launcher in "$plugin_dir"/clientweb-*-terminal9.bash; do
         [[ -f $launcher && ! -L $launcher ]] || continue
         [[ $launcher == "$plugin_dir/clientweb-2.4-terminal9.bash" ]] && continue
+        # Only forget strictly-older loaders: an older copy that gets loaded
+        # later must not delete a newer installed version.
+        cand=${launcher##*/}; cand=${cand#clientweb-}; cand=${cand%-terminal9.bash}
+        [[ -n $cand && $cand != 2.4 ]] || continue
+        [[ $(printf '%s\n2.4\n' "$cand" | sort -V | head -1) == "$cand" ]] || continue
         manifest=$launcher.manifest
         if [[ -f $manifest && ! -L $manifest && -r $manifest ]]; then
             header_seen=0
